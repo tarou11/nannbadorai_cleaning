@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なんばドライ 北店｜札幌市東区のクリーニング店</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1f2a2e;
+    --ink-soft: #5b6a6f;
+    --paper: #f5f8f8;
+    --line: #d5e0e2;
+    --accent: #7fa3ab;
+    --font-serif: "Noto Serif JP", "Yu Mincho", "游明朝", serif;
+    --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- FV ---------- */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: url("images/01.jpg") center / cover no-repeat;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 6vw;
+    overflow: hidden;
+  }
+  .fv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(245,248,248,0.82) 0%, rgba(245,248,248,0.35) 55%, rgba(245,248,248,0.1) 100%);
+  }
+  .fv > * { position: relative; z-index: 1; }
+  .fv-brand {
+    position: absolute;
+    left: 3vw;
+    top: 12vh;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    color: var(--ink-soft);
+    z-index: 2;
+  }
+  .fv-brand span + span { margin-top: 0.8em; }
+  .fv-copy {
+    grid-column: 1;
+    align-self: center;
+    justify-self: start;
+    padding-left: 4vw;
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, min(4.8vw, 8.5vh), 4.2rem);
+    line-height: 2.1;
+    letter-spacing: 0.14em;
+    height: 70vh;
+  }
+  .fv-line { display: block; white-space: nowrap; word-break: keep-all; }
+  .fv-side {
+    grid-column: 2;
+    align-self: start;
+    justify-self: end;
+    margin-top: 16vh;
+    width: min(480px, 90%);
+  }
+  .fv-intro {
+    text-align: right;
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 2.2;
+    letter-spacing: 0.08em;
+    margin-bottom: 3rem;
+  }
+  .fv-side .btn { display: block; width: max-content; margin-left: auto; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.6rem;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    transition: background-color .5s ease, color .5s ease, letter-spacing .5s ease;
+  }
+  .btn:hover { background: transparent; color: var(--ink); letter-spacing: 0.18em; }
+  .btn-light { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn-light:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 14vh 6vw; }
+  .sec-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .sec-inner.reverse .sec-img { order: 2; }
+  .sec-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .label {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+    margin-bottom: 2rem;
+  }
+  .sec-text {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 2.2;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .sec-text + .sec-text { margin-top: 1rem; }
+  .list { list-style: none; margin-top: 2rem; border-top: 1px solid var(--line); }
+  .list li {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 300;
+    word-break: keep-all;
+  }
+  .sec-inner .btn { margin-top: 2.5rem; }
+  .center { text-align: center; }
+
+  /* ---------- Reviews ---------- */
+  .reviews { background: #ffffff; }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .review { border-top: 1px solid var(--ink); padding-top: 2rem; }
+  .stars { color: var(--accent); letter-spacing: 0.2em; font-size: 0.95rem; margin-bottom: 1rem; }
+  .review p { font-family: var(--font-serif); font-size: 0.98rem; line-height: 2.1; word-break: keep-all; }
+
+  /* ---------- Services ---------- */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .service-grid div { background: var(--paper); padding: 1.6rem 1.2rem; text-align: center; font-size: 0.9rem; font-weight: 300; word-break: keep-all; }
+  .service-grid strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1rem; margin-bottom: 0.3rem; }
+  .service-grid span { font-size: 0.78rem; color: var(--ink-soft); }
+
+  /* ---------- Price ---------- */
+  .price-table { width: 100%; max-width: 640px; margin: 0 auto; border-collapse: collapse; }
+  .price-table th, .price-table td { padding: 1rem 0.6rem; border-bottom: 1px solid var(--line); font-size: 0.92rem; font-weight: 300; }
+  .price-table th { font-family: var(--font-serif); font-weight: 400; text-align: left; }
+  .price-table td { text-align: right; }
+  .price-note { font-size: 0.8rem; font-weight: 300; color: var(--ink-soft); margin-top: 1.5rem; text-align: center; }
+
+  /* ---------- Proposal (standalone) ---------- */
+  .proposal { background: #ffffff; text-align: center; }
+  .proposal-inner { max-width: 720px; margin: 0 auto; }
+  .proposal .sec-text, .proposal .list { max-width: 36em; margin-left: auto; margin-right: auto; text-align: left; }
+  .proposal-note { margin-top: 2rem; font-size: 0.8rem; font-weight: 300; color: var(--ink-soft); }
+
+  /* ---------- Membership ---------- */
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .member-grid div { padding: 2.2rem 1.5rem; border: 1px solid var(--line); background: #fff; }
+  .member-grid strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.15rem; margin-bottom: 0.8rem; }
+  .member-grid span { font-size: 0.85rem; font-weight: 300; color: var(--ink-soft); word-break: keep-all; }
+
+  /* ---------- Store info ---------- */
+  .info { background: var(--paper); }
+  .info-table { width: 100%; max-width: 860px; margin: 0 auto; border-collapse: collapse; }
+  .info-table th, .info-table td {
+    padding: 1.2rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 0.92rem;
+    font-weight: 300;
+    vertical-align: top;
+    word-break: keep-all;
+  }
+  .info-table th { width: 9em; font-family: var(--font-serif); font-weight: 400; color: var(--ink-soft); }
+  .info-table a { border-bottom: 1px solid var(--accent); }
+
+  /* ---------- Map ---------- */
+  .map { padding-top: 0; }
+  .map-frame { max-width: 1000px; margin: 0 auto; line-height: 0; }
+  .map-frame iframe { width: 100%; height: 450px; border: 0; filter: grayscale(0.15); }
+  .map-btn-wrap { text-align: center; margin-top: 2rem; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 4rem 6vw 3rem;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+  }
+  footer .foot-name { font-size: 1rem; color: var(--ink); margin-bottom: 0.6rem; letter-spacing: 0.25em; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1.2s ease, transform 1.2s ease; }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .fv {
+      grid-template-columns: 1fr;
+      padding: 14vh 6vw 8vh;
+      background-position: 60% center;
+    }
+    .fv::before { background: linear-gradient(180deg, rgba(245,248,248,0.7) 0%, rgba(245,248,248,0.45) 100%); }
+    .fv-copy {
+      grid-column: 1;
+      height: auto;
+      min-height: 52vh;
+      padding-left: 0;
+      font-size: clamp(2rem, 9vw, 2.8rem);
+      line-height: 2;
+      letter-spacing: 0.18em;
+    }
+    .fv-line { white-space: normal; }
+    .fv-side { grid-column: 1; justify-self: stretch; margin-top: 4vh; width: 100%; }
+    .fv-side .btn { margin-left: 0; }
+    .fv-intro { text-align: left; }
+    .fv-brand { top: 6vh; left: 4vw; }
+    .sec-inner, .sec-inner.reverse { grid-template-columns: 1fr; gap: 3rem; }
+    .sec-inner.reverse .sec-img { order: 0; }
+    .sec-img img { aspect-ratio: 4 / 3; }
+    .review-grid, .member-grid { grid-template-columns: 1fr; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 10vh 6vw; }
+    .map-frame iframe { height: 320px; }
+    .price-table th, .price-table td { font-size: 0.85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FV -->
+<div class="fv">
+  <div class="fv-brand">
+    <span>昭和33年創業</span>
+    <span>なんばドライ 北店</span>
+  </div>
+  <h1 class="fv-copy"><span class="fv-line">他店で</span><span class="fv-line">落ちなかった、</span><span class="fv-line">その一着を。</span></h1>
+  <div class="fv-side">
+    <p class="fv-intro">
+      <span class="fv-line">札幌市東区北16条東16丁目。</span>
+      <span class="fv-line">染み抜きの専門技術と、国家資格のクリーニング師が、</span>
+      <span class="fv-line">一着ずつ丁寧に仕上げます。</span>
+    </p>
+    <a class="btn" href="#info">店舗情報を見る</a>
+  </div>
+</div>
+
+<!-- 強み：地下水の水洗い（画像：左） -->
+<section>
+  <div class="sec-inner">
+    <div class="sec-img reveal"><img src="images/02.jpg" alt="地下水で行う水洗いのイメージ"></div>
+    <div class="reveal">
+      <p class="label">GROUNDWATER</p>
+      <h2 class="sec-title">地下水で、洗う。</h2>
+      <p class="sec-text">
+        白石区の自社工場。その地下から水が湧いています。水洗いのものは、やわらかな地下水で生地を傷めず、汚れをやさしくほどいていきます。
+      </p>
+      <p class="sec-text">
+        昭和33年の創業から、一着ずつ目の届くところで仕事をしてきました。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 染み抜き（画像：右） -->
+<section>
+  <div class="sec-inner reverse">
+    <div class="sec-img reveal"><img src="images/03.jpg" alt="ワイシャツのクリーニング仕上がりのイメージ"></div>
+    <div class="reveal">
+      <p class="label">STAIN REMOVAL</p>
+      <h2 class="sec-title">他店で諦められたシミも、<br>まずはご相談ください。</h2>
+      <p class="sec-text">
+        素材とシミの種類を見極めてから、最適な方法でお応えします。衿の黄ばみ、赤ワイン、コーヒーの輪ジミ、油性のシミなど、さまざまなシミに対応しています。
+      </p>
+      <ul class="list">
+        <li>染み抜き：550円〜（税込）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- サービス一覧 -->
+<section>
+  <div class="reveal center">
+    <p class="label">SERVICES</p>
+    <h2 class="sec-title">衣類だけでは、ありません。</h2>
+  </div>
+  <div class="service-grid reveal">
+    <div><strong>一般衣類</strong><span>ワイシャツ、ブラウス、コート</span></div>
+    <div><strong>スーツ</strong><span>形を崩さず、生地を傷めず</span></div>
+    <div><strong>布団・寝具</strong><span>ダニ・カビ・ホコリを芯から</span></div>
+    <div><strong>ダウン・コート</strong><span>中綿の偏りを抑えて</span></div>
+    <div><strong>着物・浴衣</strong><span>洗い張り、生洗い（きあらい）</span></div>
+    <div><strong>ブランド衣装</strong><span>専門の職人が手がけます</span></div>
+    <div><strong>皮革・毛皮</strong><span>風合いを保ちながら丁寧に</span></div>
+    <div><strong>カーテン・じゅうたん</strong><span>見えない汚れも落とします</span></div>
+    <div><strong>リフォーム</strong><span>丈の調整、お直し</span></div>
+    <div><strong>染み抜き</strong><span>他店で落ちなかったシミも</span></div>
+    <div><strong>宅配・集配</strong><span>玄関先までお預かり</span></div>
+    <div><strong>ブランドバッグ</strong><span>専門のお手入れ</span></div>
+  </div>
+</section>
+
+<!-- 料金 -->
+<section>
+  <div class="reveal center">
+    <p class="label">PRICE</p>
+    <h2 class="sec-title">分かりやすい、税込料金。</h2>
+  </div>
+  <div class="reveal">
+    <table class="price-table">
+      <tr><th>Yシャツ（立体仕上）</th><td>242円〜</td></tr>
+      <tr><th>紳士スーツ上下</th><td>2,200円〜</td></tr>
+      <tr><th>コート</th><td>2,530円〜</td></tr>
+      <tr><th>ダウンジャケット</th><td>4,180円〜</td></tr>
+      <tr><th>羽毛布団（シングル）</th><td>7,150円〜</td></tr>
+      <tr><th>染み抜き</th><td>550円〜</td></tr>
+    </table>
+    <p class="price-note">※ 価格はサイズ・素材・状態により変わる場合があります。<br>※ 繁忙期（3〜5月、10〜12月）は通常より仕上がりにお時間をいただく場合があります。</p>
+  </div>
+</section>
+
+<!-- お客様の声 -->
+<section class="reviews">
+  <div class="reveiw-title reveal center">
+    <p class="label">VOICE</p>
+    <h2 class="sec-title">お客様の声</h2>
+  </div>
+  <div class="review-grid">
+    <div class="review reveal">
+      <p class="stars">★★★★☆</p>
+      <p>とにかく安く丁寧にクリーニングしてくれて、好きなお店です。</p>
+    </div>
+    <div class="review reveal">
+      <p class="stars">★★★★☆</p>
+      <p>早いし安いし、仕上がりも完璧。店員さんの接客も丁寧で、いつもお世話になっています。</p>
+    </div>
+    <div class="review reveal">
+      <p class="stars">★★★★★</p>
+      <p>他店で落ちないと言われたスーツの汚れが、綺麗に落ちていてビックリ。それ以来ここしか使っていません。オススメです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 有ればいいなと思うサービス（単独・画像なし） -->
+<section class="proposal">
+  <div class="proposal-inner reveal">
+    <p class="label">PROPOSAL</p>
+    <h2 class="sec-title">有ればいいなと思うサービス</h2>
+    <p class="sec-text">
+      なんばドライ様の一着ずつ丁寧に仕上げる体制を活かし、「ランドリー・ワーキング＆リフレッシュスペース」を設けてはいかがでしょうか。
+    </p>
+    <p class="sec-text">
+      洗濯の待ち時間に、仕事や休憩に使える落ち着いたスペースです。
+    </p>
+    <ul class="list">
+      <li>対象：近隣の来店されるお客様</li>
+      <li>内容：洗濯の待ち時間を過ごせる作業・休憩スペース</li>
+      <li>効果：来店の時間を、ゆったりと過ごせる時間に</li>
+    </ul>
+    <p class="proposal-note">※企業様へのご提案のサービスです</p>
+  </div>
+</section>
+
+<!-- 会員制度 -->
+<section>
+  <div class="reveal center">
+    <p class="label">MEMBERS</p>
+    <h2 class="sec-title">お得な、会員制度。</h2>
+    <p class="sec-text" style="max-width:36em;margin:0 auto 3rem;">入会金330円（税込）・年会費なし。店舗のみのご利用に適用されます。</p>
+  </div>
+  <div class="member-grid reveal">
+    <div><strong>5%OFF</strong><span>店舗料金がいつでも</span></div>
+    <div><strong>火曜ポイント</strong><span>毎週火曜は40円で1ポイント</span></div>
+    <div><strong>誕生月の半額券</strong><span>クリーニング10点が半額</span></div>
+  </div>
+</section>
+
+<!-- 店舗情報 -->
+<section class="info" id="info">
+  <div class="reveal">
+    <p class="label" style="text-align:center">STORE</p>
+    <h2 class="sec-title" style="text-align:center">店舗情報</h2>
+    <table class="info-table">
+      <tr><th>店舗名</th><td>なんばドライ 北店</td></tr>
+      <tr><th>会社名</th><td>有限会社 難波ドライ</td></tr>
+      <tr><th>住所</th><td>〒 札幌市東区北16条東16丁目1-9 ノース16ビル1F</td></tr>
+      <tr><th>アクセス</th><td>環状通東駅 徒歩1分</td></tr>
+      <tr><th>営業時間</th><td>平日 9:00〜19:00</td></tr>
+      <tr><th>定休日</th><td>木曜日・日曜日・祝日</td></tr>
+      <tr><th>フリーダイヤル</th><td><a href="tel:0120439878">0120-43-9878</a>（受付 9:00〜17:00　日・祝を除く）</td></tr>
+      <tr><th>代表者</th><td>代表取締役 難波 雅彦</td></tr>
+      <tr><th>お問い合わせ</th><td><a href="https://nanbadry.jp/contact/" target="_blank" rel="noopener">https://nanbadry.jp/contact/</a></td></tr>
+      <tr><th>公式サイト</th><td><a href="https://nanbadry.jp/" target="_blank" rel="noopener">https://nanbadry.jp/</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="map">
+  <div class="map-frame reveal">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2913.9915551643116!2d141.37203497565787!3d43.0836728890804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b293a2b240dd3%3A0x581fe9ab80a32e57!2z44iy44Gq44KT44Gw44OJ44Op44KkIOWMl-W6lw!5e0!3m2!1sja!2sjp!4v1795746493721!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="なんばドライ 北店の地図"></iframe>
+  </div>
+  <div class="map-btn-wrap reveal">
+    <a class="btn btn-light" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%82%93%E3%81%B0%E3%83%89%E3%83%A9%E3%82%A4+%E5%8C%97%E5%BA%97+%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E6%9D%B1%E5%8C%BA%E5%8C%9716%E6%9D%A1%E6%9D%B116%E4%B8%81%E7%9B%AE1-9" target="_blank" rel="noopener">地図を開く</a>
+  </div>
+</section>
+
+<footer>
+  <p class="foot-name">なんばドライ 北店</p>
+  <p>有限会社 難波ドライ</p>
+  <p>© NANBA DRY CLEANING. All Rights Reserved.</p>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
